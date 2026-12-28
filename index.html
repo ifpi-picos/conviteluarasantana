@@ -2,842 +2,1499 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Convite de Formatura — Dra. Luara Santana de Sousa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#5c1527" />
+  <title>Dra. Luara Santana de Sousa — Formatura em Odontologia</title>
+  <meta name="description" content="Convite de formatura da Dra. Luara Santana de Sousa, Cirurgiã-Dentista. Culto Ecumênico, Colação de Grau e Recepção — Janeiro de 2027." />
+  <meta property="og:title" content="Dra. Luara Santana de Sousa — Formatura em Odontologia" />
+  <meta property="og:description" content="Com imensa alegria, convido você para celebrar comigo a realização de um grande sonho!" />
+  <meta property="og:image" content="images/foto-luara.jpg" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="images/papel-peonias.jpg" />
 
   <style>
     :root {
-      --cream: #f8f3eb;
-      --cream-dark: #ede3d4;
-      --burgundy: #5e111f;
-      --burgundy-dark: #3d0912;
-      --burgundy-light: #7c1c2e;
-      --gold: #b89558;
-      --gold-light: #d8be8a;
-      --text-dark: #3a2d28;
-      --text-muted: #6e5c55;
-      --shadow-soft: 0 18px 45px rgba(61, 9, 18, 0.12);
+      --bordo: #6b1a2e;
+      --bordo-escuro: #4a0f1e;
+      --creme: #f4ede1;
+      --ouro: #b08848;
+      --ouro-claro: #e2c88e;
+      --tinta: #3b2a24;
+      --tinta-suave: #6a5850;
+      --folha-ouro: linear-gradient(118deg, #8c6a31 0%, #d9bc7b 18%, #f3e2ae 32%, #b9924f 50%, #e8d197 66%, #9a773b 84%, #d2b373 100%);
+      --papel: url("images/papel-peonias.jpg");
+      --papel-continuo: url("images/papel-peonias-tile.jpg");
+      --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+      --sans: 'Montserrat', system-ui, sans-serif;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; background-color: var(--bordo-escuro); }
 
     body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: var(--burgundy-dark);
-      color: var(--text-dark);
-      overflow-x: hidden;
+      font-family: var(--sans);
+      color: var(--tinta);
       min-height: 100vh;
-    }
-
-    /* Sutil textura floral em relevo no papel creme */
-    .paper-texture {
-      background-color: var(--cream);
+      overflow-x: hidden;
+      background-color: var(--bordo);
       background-image:
-        radial-gradient(circle at 18% 22%, rgba(184, 149, 88, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 82% 78%, rgba(94, 17, 31, 0.04) 0%, transparent 50%),
-        url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23dfd2bf' stroke-width='1.1' stroke-opacity='0.55'%3E%3Cpath d='M90 35c12-18 32-12 28 8 18-8 32 8 18 24 18 6 14 28-6 28 8 18-10 32-26 20-4 20-26 20-30 0-16 12-34-2-26-20-20 0-24-22-6-28-14-16 0-32 18-24-4-20 16-26 28-8z'/%3E%3Ccircle cx='90' cy='82' r='10'/%3E%3Cpath d='M25 140c10-20 30-28 45-18M155 140c-10-20-30-28-45-18M15 25c12 10 18 24 12 38M165 25c-12 10-18 24-12 38'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: auto, auto, 220px 220px;
+        radial-gradient(ellipse at 50% 35%, rgba(140, 36, 58, 0.6), transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* ================= TELA DE ABERTURA (ENVELOPE) ================= */
-    #envelope-overlay {
+    body.locked { overflow: hidden; height: 100dvh; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    .folha-ouro-texto {
+      background: linear-gradient(118deg, #74541f 0%, #a9823d 26%, #d2b06a 42%, #94702f 58%, #b99447 76%, #76561f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* =========================================================
+       ABERTURA — envelope com lacre
+       ========================================================= */
+    #abertura {
       position: fixed;
       inset: 0;
-      z-index: 9999;
+      z-index: 100;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background-color: var(--cream);
-      transition: opacity 0.9s ease, visibility 0.9s ease;
+      gap: 34px;
+      padding: 140px 0 40px;
       overflow: hidden;
+      background-color: #5c1527;
+      background-image:
+        radial-gradient(ellipse at 50% 55%, rgba(150, 40, 64, 0.75) 0%, transparent 62%),
+        radial-gradient(ellipse at 50% 120%, rgba(20, 2, 7, 0.75), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      transition: opacity 1s ease, visibility 0s linear 1s;
     }
 
-    #envelope-overlay.opened {
-      opacity: 0;
-      visibility: hidden;
+    #abertura.revelado { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .cena { perspective: 1600px; }
+
+    .envelope {
+      --w: min(86vw, 400px);
+      position: relative;
+      width: var(--w);
+      height: calc(var(--w) * 0.7);
+      container-type: inline-size;
+      transition: transform 1.1s cubic-bezier(0.6, 0, 0.2, 1);
+    }
+
+    /* sombra de contato sobre a mesa */
+    .envelope::before {
+      content: "";
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      bottom: -5%;
+      height: 14%;
+      border-radius: 50%;
+      background: rgba(18, 2, 6, 0.55);
+      filter: blur(12px);
+    }
+
+    .env-camada { position: absolute; inset: 0; }
+
+    /* forro interno bordô */
+    .env-forro {
+      z-index: 1;
+      background:
+        radial-gradient(circle, rgba(226, 200, 142, 0.14) 0.8px, transparent 1.3px) 0 0 / 7px 7px,
+        linear-gradient(180deg, #741d33 0%, #561326 100%);
+      box-shadow: inset 0 0 0 1px rgba(30, 4, 10, 0.4), inset 0 12px 20px rgba(20, 2, 6, 0.45);
+    }
+
+    /* cartão dentro do envelope */
+    .env-cartao {
+      position: absolute;
+      z-index: 2;
+      left: 5%;
+      right: 5%;
+      top: 5%;
+      height: 92%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 6cqw;
+      gap: 1.4cqw;
+      text-align: center;
+      background:
+        linear-gradient(rgba(250, 246, 239, 0.62), rgba(250, 246, 239, 0.62)),
+        var(--papel) 30% 20% / 160% auto;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 -2px 6px rgba(40, 10, 10, 0.15), 0 2px 4px rgba(40, 10, 10, 0.2);
+      transition: transform 1.25s cubic-bezier(0.45, 0, 0.15, 1), opacity 0.8s ease;
+    }
+
+    .env-cartao::before {
+      content: "";
+      position: absolute;
+      inset: 3cqw;
+      border: 1px solid rgba(176, 136, 72, 0.75);
+      box-shadow: inset 0 0 0 3px rgba(250, 246, 239, 0.6), inset 0 0 0 4px rgba(176, 136, 72, 0.45);
       pointer-events: none;
     }
 
-    .envelope-wrapper {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .env-cartao .monograma { width: 15cqw; height: 15cqw; }
+
+    .env-cartao-nome {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 7.2cqw;
+      line-height: 1.05;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
     }
 
-    .envelope-flap {
+    .env-cartao-linha {
+      font-size: 2.6cqw;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--bordo);
+    }
+
+    .env-cartao-data {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 4.4cqw;
+      color: var(--tinta-suave);
+    }
+
+    /* peças frontais do envelope */
+    .env-frente { z-index: 3; pointer-events: none; }
+
+    .peca { position: absolute; inset: 0; }
+    .peca > i { position: absolute; inset: 0; display: block; }
+
+    .peca.lado { filter: drop-shadow(0 0 2px rgba(60, 35, 15, 0.28)); }
+    .peca.lado.esq > i {
+      clip-path: polygon(0 0, 1% 0, 55% 57%, 1% 100%, 0 100%);
+      background:
+        linear-gradient(100deg, rgba(255, 252, 245, 0.25), rgba(120, 90, 55, 0.12)),
+        var(--papel) 10% 40% / 170% auto;
+    }
+    .peca.lado.dir > i {
+      clip-path: polygon(100% 0, 99% 0, 45% 57%, 99% 100%, 100% 100%);
+      background:
+        linear-gradient(260deg, rgba(255, 252, 245, 0.2), rgba(120, 90, 55, 0.14)),
+        var(--papel) 90% 65% / 170% auto;
+    }
+
+    .peca.base { filter: drop-shadow(0 -2px 3px rgba(60, 35, 15, 0.3)) drop-shadow(0 -0.5px 0 rgba(255, 255, 255, 0.7)); }
+    .peca.base > i {
+      clip-path: polygon(0 100%, 0 97%, 47% 47%, 50% 45.6%, 53% 47%, 100% 97%, 100% 100%);
+      background:
+        linear-gradient(180deg, rgba(255, 253, 247, 0.28), rgba(140, 105, 65, 0.1)),
+        var(--papel) 60% 85% / 150% auto;
+    }
+
+    /* aba superior (3D) */
+    .env-aba {
+      z-index: 4;
       position: absolute;
       left: 0;
-      width: 100%;
-      height: 56%;
-      transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
-      z-index: 2;
-      box-shadow: 0 6px 28px rgba(58, 45, 40, 0.16);
-    }
-
-    .envelope-flap.top {
+      right: 0;
       top: 0;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      background-color: #f4ece0;
-      transform-origin: top center;
+      height: 62%;
+      transform-origin: 50% 0;
+      transform-style: preserve-3d;
+      transition: transform 1s cubic-bezier(0.55, 0, 0.25, 1);
     }
 
-    .envelope-flap.bottom {
-      bottom: 0;
-      clip-path: polygon(0 100%, 100% 100%, 50% 0);
-      background-color: #f1e8da;
-      transform-origin: bottom center;
+    .aba-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
-    #envelope-overlay.opening .envelope-flap.top {
-      transform: translateY(-100%) rotateX(35deg);
-    }
+    .aba-face.fora { filter: drop-shadow(0 3px 3px rgba(60, 35, 15, 0.32)) drop-shadow(0 0.5px 0 rgba(255, 255, 255, 0.6)); }
+    .aba-face.dentro { transform: rotateX(180deg); }
 
-    #envelope-overlay.opening .envelope-flap.bottom {
-      transform: translateY(100%) rotateX(-35deg);
-    }
+    .aba-face > i { position: absolute; inset: 0; display: block; clip-path: polygon(0 0, 100% 0, 53% 97%, 50% 100%, 47% 97%); }
 
-    .seal-container {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      cursor: pointer;
-      transition: transform 0.35s ease, opacity 0.4s ease;
-    }
-
-    .seal-container:hover {
-      transform: scale(1.06);
-    }
-
-    #envelope-overlay.opening .seal-container {
-      opacity: 0;
-      transform: scale(0.8);
-    }
-
-    .wax-seal {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
+    .aba-face.fora > i {
       background:
-        radial-gradient(circle at 32% 28%, #8f2136 0%, var(--burgundy) 52%, var(--burgundy-dark) 100%);
-      box-shadow:
-        0 12px 26px rgba(61, 9, 18, 0.42),
-        inset 0 2px 6px rgba(255, 220, 210, 0.28),
-        inset 0 -4px 10px rgba(25, 2, 7, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      border: 3px solid rgba(124, 28, 46, 0.7);
+        linear-gradient(180deg, rgba(255, 253, 247, 0.32), rgba(130, 95, 55, 0.12)),
+        var(--papel) 50% 8% / 150% auto;
     }
 
-    .wax-seal::before {
-      content: "";
+    .aba-face.dentro > i {
+      background:
+        radial-gradient(circle, rgba(226, 200, 142, 0.16) 0.8px, transparent 1.3px) 0 0 / 7px 7px,
+        linear-gradient(0deg, #7a1f36, #4e1022);
+    }
+
+    /* lacre que se rompe */
+    .lacre-botao {
       position: absolute;
-      inset: 8px;
+      z-index: 6;
+      left: 50%;
+      top: 57%;
+      width: 33%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 0;
+      padding: 0;
+      background: none;
       border-radius: 50%;
-      border: 1.5px solid rgba(216, 190, 138, 0.45);
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      filter: drop-shadow(0 6px 7px rgba(40, 8, 12, 0.4)) drop-shadow(0 1.5px 1.5px rgba(40, 8, 12, 0.45));
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
     }
 
-    .wax-seal::after {
-      content: "";
+    .lacre-botao:hover { transform: translate(-50%, -50%) scale(1.035); }
+    .lacre-botao:focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: 6px; }
+
+    .lacre-botao .metade {
       position: absolute;
-      inset: -5px;
-      border-radius: 47% 53% 49% 51% / 52% 48% 53% 47%;
-      background: transparent;
-      border: 4px solid var(--burgundy);
-      opacity: 0.9;
-      pointer-events: none;
+      inset: 0;
+      transition: transform 0.9s cubic-bezier(0.5, 0, 0.6, 1), opacity 0.6s ease 0.3s;
     }
 
-    .wax-seal-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.3rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: var(--gold-light);
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
-      line-height: 1;
-      transform: translateY(-1px);
+    .lacre-botao .metade.esq { clip-path: polygon(0 0, 53% 0, 48% 16%, 55% 31%, 46% 49%, 54% 66%, 47% 83%, 52% 100%, 0 100%); }
+    .lacre-botao .metade.dir { clip-path: polygon(52.4% 0, 100% 0, 100% 100%, 51.4% 100%, 46.4% 83%, 53.4% 66%, 45.4% 49%, 54.4% 31%, 47.4% 16%); }
+
+    #abertura.rompendo .lacre-botao { transform: translate(-50%, -50%) scale(0.97); cursor: default; }
+    #abertura.rompendo .metade.esq { transform: translate(-22%, 30%) rotate(-24deg); opacity: 0; }
+    #abertura.rompendo .metade.dir { transform: translate(24%, 34%) rotate(20deg); opacity: 0; }
+
+    #abertura.abrindo .env-aba { transform: rotateX(178deg); }
+    #abertura.aba-atras .env-aba { z-index: 1; }
+    #abertura.saindo .env-cartao { transform: translateY(-80%); }
+    #abertura.saindo .envelope { transform: translateY(16%); }
+    #abertura.revelado .env-cartao { transform: translateY(-80%) scale(1.25); opacity: 0; }
+
+    .abertura-dica {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--ouro-claro);
+      animation: respirar 2.6s ease-in-out infinite;
+      transition: opacity 0.4s ease;
     }
 
-    .open-hint {
-      font-size: 0.75rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--burgundy);
-      font-weight: 500;
-      background: rgba(248, 243, 235, 0.85);
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(184, 149, 88, 0.4);
-      animation: pulseHint 2.2s infinite ease-in-out;
+    #abertura.rompendo .abertura-dica { opacity: 0; animation: none; }
+
+    @keyframes respirar {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
     }
 
-    @keyframes pulseHint {
-      0%, 100% { transform: translateY(0); opacity: 0.9; }
-      50% { transform: translateY(-4px); opacity: 1; }
-    }
-
-    /* ================= CONTAINER PRINCIPAL ================= */
-    .invitation-shell {
+    /* =========================================================
+       CONVITE
+       ========================================================= */
+    .convite {
+      position: relative;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
-      position: relative;
       overflow: hidden;
+      background-color: var(--creme);
+      background-image:
+        linear-gradient(rgba(247, 242, 233, 0.58), rgba(247, 242, 233, 0.58)),
+        var(--papel-continuo);
+      background-size: auto, 100% auto;
+      background-repeat: repeat, repeat-y;
+      background-position: center top;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 30px 80px rgba(20, 2, 6, 0.6);
     }
 
-    .top-banner {
-      text-align: center;
-      padding: 28px 20px 10px;
-    }
-
-    .eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    /* Pequeno envelope decorativo no topo após abrir */
-    .mini-seal-header {
-      display: flex;
-      justify-content: center;
-      margin: 14px 0 22px;
+    /* aba aberta no topo do convite (continuação do envelope) */
+    .topo-aba {
       position: relative;
+      height: calc(min(100vw, 480px) * 0.38);
+      filter: drop-shadow(0 4px 5px rgba(80, 55, 30, 0.3)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.7));
     }
 
-    .mini-seal-header .wax-seal {
-      width: 68px;
-      height: 68px;
+    .topo-aba > i {
+      position: absolute;
+      inset: 0;
+      display: block;
+      clip-path: polygon(0 0, 100% 0, 52.5% 96%, 50% 100%, 47.5% 96%);
+      background:
+        linear-gradient(180deg, rgba(255, 253, 248, 0.4), rgba(140, 105, 60, 0.08)),
+        var(--papel) 50% 6% / 130% auto;
     }
 
-    .mini-seal-header .wax-seal-text {
-      font-size: 1.45rem;
+    .topo-aba .monograma {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 19%;
+      max-width: 86px;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
     }
 
-    /* Foto da formanda */
-    .photo-section {
-      padding: 0 24px;
+    .monograma svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+    /* Foto em arco */
+    .foto-secao {
+      position: relative;
       display: flex;
       justify-content: center;
-      margin-bottom: 24px;
+      padding: 24px 24px 0;
     }
 
-    .photo-frame {
-      width: 100%;
-      max-width: 310px;
+    .arco {
+      position: relative;
+      width: 64%;
+      max-width: 300px;
       aspect-ratio: 3 / 4;
-      border-radius: 160px 160px 18px 18px;
-      padding: 8px;
-      background: linear-gradient(145deg, var(--gold-light), var(--gold));
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
+      padding: 5px;
+      border-radius: 999px 999px 3px 3px;
+      background: var(--folha-ouro);
+      box-shadow: 0 14px 30px rgba(74, 15, 30, 0.25), 0 2px 4px rgba(74, 15, 30, 0.2);
     }
 
-    .photo-frame img {
+    .arco::before {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border-radius: 999px 999px 6px 6px;
+      border: 1px solid rgba(176, 136, 72, 0.75);
+      pointer-events: none;
+    }
+
+    .arco-interno {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 152px 152px 12px 12px;
+      padding: 3px;
+      border-radius: 999px 999px 1px 1px;
+      background: #faf6ef;
+    }
+
+    .arco img {
+      width: 100%;
+      height: 100%;
       display: block;
-      background-color: var(--cream-dark);
+      object-fit: cover;
+      object-position: 50% 22%;
+      border-radius: 999px 999px 0 0;
+      background: #e9dfcd;
     }
 
-    /* Nome em uma linha só */
-    .hero-identity {
+    .ramo {
+      position: absolute;
+      bottom: -6px;
+      width: 25%;
+      max-width: 120px;
+      pointer-events: none;
+    }
+    .ramo.esq { left: 1%; }
+    .ramo.dir { right: 1%; transform: scaleX(-1); }
+    .ramo svg { width: 100%; height: auto; display: block; }
+
+    /* Identidade */
+    .identidade {
       text-align: center;
-      padding: 0 14px;
-      margin-bottom: 22px;
+      padding: 24px 16px 0;
     }
 
-    .graduate-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.38rem, 5.9vw, 2.05rem);
+    .nome {
+      font-family: var(--serif);
       font-weight: 600;
-      color: var(--burgundy);
-      white-space: nowrap;
-      letter-spacing: 0.01em;
-      line-height: 1.2;
-      margin-bottom: 6px;
+      font-size: clamp(1.7rem, 8.4vw, 2.4rem);
+      line-height: 1.1;
+      text-wrap: balance;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 1px rgba(90, 60, 20, 0.25));
     }
 
-    .graduate-role {
+    .profissao {
+      margin-top: 8px;
       font-size: 0.78rem;
+      font-weight: 500;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
+      color: var(--tinta);
     }
 
-    .divider {
+    .filete {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin: 18px auto;
-      width: 72%;
-      color: var(--gold);
+      gap: 10px;
+      width: 58%;
+      margin: 16px auto 0;
+    }
+    .filete::before, .filete::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--ouro)); }
+    .filete::after { background: linear-gradient(90deg, var(--ouro), transparent); }
+    .filete span { width: 7px; height: 7px; transform: rotate(45deg); background: var(--folha-ouro); flex-shrink: 0; }
+
+    /* Moldura ornamentada */
+    .moldura {
+      position: relative;
+      border: 1px solid var(--ouro);
+      box-shadow: inset 0 0 0 4px rgba(251, 247, 240, 0.85), inset 0 0 0 5px rgba(176, 136, 72, 0.7);
+      background: rgba(251, 248, 242, 0.78);
     }
 
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
+    .canto { position: absolute; width: 22px; height: 22px; }
+    .canto svg { width: 100%; height: 100%; display: block; }
+    .canto.tl { top: -7px; left: -7px; }
+    .canto.tr { top: -7px; right: -7px; transform: scaleX(-1); }
+    .canto.bl { bottom: -7px; left: -7px; transform: scaleY(-1); }
+    .canto.br { bottom: -7px; right: -7px; transform: scale(-1, -1); }
 
-    /* Versículo */
-    .verse-card {
-      margin: 0 24px 26px;
-      padding: 20px 22px;
-      border: 1px solid rgba(184, 149, 88, 0.45);
-      border-radius: 14px;
-      background: rgba(255, 252, 247, 0.78);
+    .versiculo {
+      margin: 24px 22px 0;
+      padding: 20px 20px 16px;
       text-align: center;
-      box-shadow: 0 8px 20px rgba(94, 17, 31, 0.05);
     }
 
-    .verse-text {
-      font-family: 'Cormorant Garamond', serif;
+    .versiculo-texto {
+      font-family: var(--serif);
       font-style: italic;
-      font-size: 1.15rem;
-      line-height: 1.5;
-      color: var(--text-dark);
-      margin-bottom: 8px;
+      font-size: 1.2rem;
+      line-height: 1.4;
+      color: var(--tinta);
+      text-wrap: balance;
     }
 
-    .verse-ref {
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
+    .versiculo-ref { margin-top: 6px; font-size: 0.78rem; color: var(--tinta-suave); }
+
+    .arabesco {
+      display: block;
+      width: 62%;
+      max-width: 240px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .convite-frase { padding: 24px 26px 0; text-align: center; }
+
+    .convite-frase p {
+      margin: 10px 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.3rem;
+      line-height: 1.4;
+      color: var(--tinta);
+      text-wrap: balance;
+    }
+
+    /* Cartões */
+    .cartao {
+      position: relative;
+      background: rgba(251, 248, 242, 0.84);
+      border-radius: 6px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 1px 2px rgba(90, 60, 30, 0.14),
+        0 10px 24px rgba(90, 60, 30, 0.14);
+    }
+
+    .titulo-secao {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--burgundy);
-      font-weight: 600;
-    }
-
-    /* Agradecimentos */
-    .section {
-      padding: 0 24px 30px;
+      color: var(--bordo);
+      line-height: 1.2;
       text-align: center;
+      text-wrap: balance;
     }
 
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--burgundy);
-      margin-bottom: 14px;
-    }
-
-    .gratitude-text {
-      font-size: 0.9rem;
-      line-height: 1.75;
-      color: var(--text-muted);
+    .cabecalho-ornado {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       margin-bottom: 18px;
     }
+    .cabecalho-ornado svg { width: 42px; height: auto; flex-shrink: 0; }
+    .cabecalho-ornado svg.inv { transform: scaleX(-1); }
 
-    .invite-call {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.32rem;
-      font-weight: 500;
-      line-height: 1.4;
-      color: var(--burgundy);
-      padding: 12px 10px 0;
+    @media (max-width: 360px) {
+      .cabecalho-ornado { gap: 6px; }
+      .cabecalho-ornado svg { width: 26px; }
+      .cabecalho-ornado .titulo-secao { font-size: 1.3rem; }
     }
 
-    /* Contagem regressiva */
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 10px;
+    /* Contagem */
+    .contagem { margin: 26px 22px 0; padding: 18px 10px 20px; }
+
+    .relogio {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 14px;
     }
 
-    .countdown-item {
-      background: rgba(255, 252, 247, 0.9);
-      border: 1.5px solid rgba(94, 17, 31, 0.25);
-      border-radius: 50%;
-      aspect-ratio: 1 / 1;
+    .relogio-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--ouro); flex-shrink: 0; }
+
+    .anel {
+      position: relative;
+      width: 22%;
+      max-width: 78px;
+      aspect-ratio: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(94, 17, 31, 0.08);
     }
 
-    .countdown-number {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
+    .anel svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .anel-trilho { fill: #fffdf8; stroke: #e7dccb; stroke-width: 3; }
+    .anel-progresso { fill: none; stroke: var(--bordo); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 0.6s ease; }
+
+    .anel-numero {
+      position: relative;
       font-weight: 700;
-      color: var(--burgundy);
+      font-size: clamp(1.15rem, 5.6vw, 1.65rem);
       line-height: 1;
+      color: var(--bordo);
+      font-variant-numeric: tabular-nums;
     }
 
-    .countdown-label {
-      font-size: 0.62rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 3px;
+    .anel-rotulo {
+      position: relative;
+      margin-top: 2px;
+      font-size: 0.58rem;
       font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tinta);
     }
 
     /* Programação */
-    .event-card {
-      text-align: left;
-      background: rgba(255, 252, 247, 0.88);
-      border: 1px solid rgba(184, 149, 88, 0.45);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(94, 17, 31, 0.06);
+    .secao { padding: 36px 22px 0; }
+
+    .evento {
       position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      padding: 16px 16px 16px 28px;
+      border: 1px solid rgba(176, 136, 72, 0.6);
     }
 
-    .event-card::before {
+    .evento::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 16px;
-      bottom: 16px;
-      width: 4px;
-      border-radius: 0 4px 4px 0;
-      background: var(--burgundy);
+      top: 0;
+      bottom: 0;
+      width: 7px;
+      background: var(--folha-ouro);
+      box-shadow: 1px 0 0 rgba(255, 255, 255, 0.7), 2px 0 3px rgba(90, 60, 20, 0.2);
     }
 
-    .event-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--burgundy);
-      margin-bottom: 8px;
-    }
-
-    .event-detail {
-      font-size: 0.84rem;
-      line-height: 1.55;
-      color: var(--text-dark);
-      margin-bottom: 4px;
-    }
-
-    .event-detail strong {
-      color: var(--burgundy);
-      font-weight: 600;
-    }
-
-    .map-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background-color: var(--burgundy);
-      color: #fff;
-      font-size: 0.72rem;
+    .evento-titulo {
+      font-family: var(--serif);
       font-weight: 500;
-      letter-spacing: 0.08em;
+      font-size: 1.4rem;
+      line-height: 1.15;
       text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.25s ease, transform 0.2s ease;
-    }
-
-    .map-btn:hover {
-      background-color: var(--burgundy-light);
-      transform: translateY(-1px);
-    }
-
-    /* RSVP & Mensagem */
-    .rsvp-box {
-      background: rgba(255, 252, 247, 0.9);
-      border: 1px solid rgba(184, 149, 88, 0.45);
-      border-radius: 16px;
-      padding: 22px 20px;
-      text-align: left;
-      box-shadow: 0 10px 26px rgba(94, 17, 31, 0.07);
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--burgundy);
+      color: var(--bordo);
       margin-bottom: 6px;
     }
 
-    .form-control {
+    .evento-linha {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--tinta);
+      margin-bottom: 3px;
+    }
+
+    .evento-linha svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--ouro); }
+    .evento-linha .barra { display: inline-block; width: 1px; height: 0.9em; margin: 0 8px; vertical-align: -1px; background: rgba(106, 88, 80, 0.45); }
+
+    .btn-mapa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 0 24px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #82233a 0%, var(--bordo) 55%, #571425 100%);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 2px 5px rgba(74, 15, 30, 0.35);
+      color: var(--creme);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-mapa svg { width: 14px; height: 14px; color: var(--ouro-claro); }
+    .btn-mapa:hover { transform: translateY(-1px); }
+    .btn-mapa:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+
+    /* Agradecimentos */
+    .carta {
+      padding: 30px 22px 26px;
+      text-align: center;
+    }
+
+    .carta .titulo-secao { margin-bottom: 4px; }
+
+    .carta p {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      line-height: 1.5;
+      color: var(--tinta);
+      text-wrap: pretty;
+    }
+
+    .carta p + p { margin-top: 12px; }
+
+    .carta .abertura-carta {
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--bordo);
+      text-wrap: balance;
+    }
+
+    .carta .destaque {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--bordo);
+    }
+
+    .carta .arabesco { margin: 14px auto; }
+
+    .assinatura {
+      margin-top: 18px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    /* Confirmação de presença */
+    .confirmacao-intro {
+      margin: -6px auto 18px;
+      max-width: 34ch;
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.45;
+      color: var(--tinta);
+      text-wrap: balance;
+    }
+
+    .formulario { padding: 22px 16px 20px; }
+
+    .campo { margin-bottom: 16px; }
+
+    .campo > label,
+    .rotulo {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bordo);
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(184, 149, 88, 0.55);
+      padding: 12px;
+      border: 1px solid rgba(176, 136, 72, 0.6);
+      border-radius: 6px;
       background: #fffdf9;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.86rem;
-      color: var(--text-dark);
-      outline: none;
-      transition: border-color 0.2s ease;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      color: var(--tinta);
+      box-shadow: inset 0 1px 2px rgba(90, 60, 30, 0.08);
     }
 
-    .form-control:focus {
-      border-color: var(--burgundy);
+    .campo select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b1a2e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px;
     }
 
-    textarea.form-control {
-      min-height: 90px;
-      resize: vertical;
+    .campo textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus { outline: 2px solid rgba(107, 26, 46, 0.3); border-color: var(--bordo); }
+
+    .eventos-rsvp { border: 0; margin-bottom: 16px; }
+    .eventos-rsvp legend { padding: 0; }
+
+    .opcao-evento {
+      padding: 12px;
+      border: 1px solid rgba(176, 136, 72, 0.45);
+      border-radius: 6px;
+      background: rgba(255, 253, 249, 0.9);
     }
 
-    .btn-primary {
+    .opcao-evento + .opcao-evento { margin-top: 10px; }
+
+    .opcao-evento-titulo {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--bordo);
+    }
+
+    .opcao-evento-data { margin-top: 2px; font-size: 0.74rem; color: var(--tinta-suave); }
+
+    .escolha {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .escolha label {
+      flex: 1;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .escolha input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      cursor: pointer;
+    }
+
+    .escolha span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 6px;
+      border: 1px solid rgba(176, 136, 72, 0.6);
+      border-radius: 999px;
+      background: #fffdf9;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--tinta);
+      text-align: center;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .escolha span svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .escolha input:checked + span.sim {
+      border-color: #b8924f;
+      background: linear-gradient(180deg, #8a263e 0%, var(--bordo) 55%, #591426 100%);
+      color: #f1dca8;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 3px 8px rgba(74, 15, 30, 0.3);
+    }
+
+    .escolha input:checked + span.nao {
+      border-color: var(--tinta-suave);
+      background: #ece4d6;
+      color: var(--tinta);
+    }
+
+    .escolha input:focus-visible + span { outline: 2px solid var(--ouro); outline-offset: 2px; }
+
+    .aviso-form {
+      min-height: 1.2em;
+      margin: -4px 0 12px;
+      font-size: 0.78rem;
+      color: #9b1c2c;
+      text-align: center;
+    }
+
+    .btn {
+      display: block;
       width: 100%;
       padding: 14px 18px;
-      border: none;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
-      color: #fff;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(94, 17, 31, 0.28);
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+
+    .btn-bordo {
+      border: 2px solid #b8924f;
+      background: linear-gradient(180deg, #8a263e 0%, var(--bordo) 50%, #591426 100%);
+      color: #ecd29a;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 6px 14px rgba(74, 15, 30, 0.3);
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
     }
 
-    /* Rodapé com Lacre */
-    .footer {
+    .btn-ouro {
+      border: 2px solid #9c7a3c;
+      background: var(--folha-ouro);
+      color: var(--bordo);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 6px 14px rgba(120, 85, 30, 0.28);
+      text-shadow: 0 1px 0 rgba(255, 240, 210, 0.6);
+    }
+
+    .ou {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--tinta-suave);
+    }
+    .ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: rgba(176, 136, 72, 0.55); }
+
+    /* Rodapé */
+    .rodape {
+      position: relative;
+      margin-top: 44px;
+      padding: 0 20px 48px;
       text-align: center;
-      padding: 16px 14px 44px;
     }
 
-    .footer .wax-seal {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 14px;
+    .rodape-linha {
+      height: 3px;
+      margin: 0 -20px;
+      background: var(--folha-ouro);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
     }
 
-    .footer .wax-seal-text {
-      font-size: 1.6rem;
+    .rodape .lacre {
+      width: 92px;
+      aspect-ratio: 1;
+      margin: -46px auto 0;
+      position: relative;
+      filter: drop-shadow(0 5px 6px rgba(40, 8, 12, 0.35)) drop-shadow(0 1px 1px rgba(40, 8, 12, 0.4));
     }
 
-    .footer-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.2rem, 5vw, 1.55rem);
+    .lacre svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+    .rodape .ramo { bottom: 8px; width: 17%; }
+    .rodape .ramo.esq { left: 3%; }
+    .rodape .ramo.dir { right: 3%; }
+
+    .rodape-nome {
+      position: relative;
+      margin-top: 14px;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--burgundy);
-      white-space: nowrap;
-      margin-bottom: 4px;
+      color: var(--bordo);
+      text-wrap: balance;
+    }
+    .rodape-nome .ponto { margin: 0 6px; }
+
+    .rodape-frase {
+      position: relative;
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--tinta);
     }
 
-    .footer-role {
-      font-size: 0.72rem;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
+    /* Diálogo de mensagem */
+    dialog {
+      width: min(92vw, 420px);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--tinta);
     }
 
-    /* Animações sutis */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+    dialog::backdrop { background: rgba(40, 6, 14, 0.62); backdrop-filter: blur(3px); }
+
+    .dialogo-cartao {
+      position: relative;
+      padding: 28px 20px 22px;
+      background:
+        linear-gradient(rgba(250, 246, 239, 0.7), rgba(250, 246, 239, 0.7)),
+        var(--papel) center / cover;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
     }
 
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .dialogo-cartao .titulo-secao { margin-bottom: 16px; }
+
+    .fechar {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--tinta-suave);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 1;
+    }
+    .fechar:focus-visible { outline: 2px solid var(--ouro); }
+
+    /* Entrada suave */
+    .surgir { opacity: 0; transform: translateY(16px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .surgir.visivel { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+      .surgir { opacity: 1; transform: none; }
     }
   </style>
 </head>
-<body>
+<body class="locked">
 
-  <!-- ================= TELA DE ABERTURA (ENVELOPE) ================= -->
-  <div id="envelope-overlay">
-    <div class="envelope-wrapper">
-      <div class="envelope-flap top paper-texture"></div>
-      <div class="envelope-flap bottom paper-texture"></div>
-      <div class="seal-container" id="open-btn" role="button" tabindex="0" aria-label="Abrir convite">
-        <div class="wax-seal">
-          <span class="wax-seal-text">LS</span>
+  <!-- Definições compartilhadas: relevo da cera, folha de ouro -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="cera-altura" cx="0.46" cy="0.44" r="0.52">
+        <stop offset="0" stop-color="#e6e6e6" />
+        <stop offset="0.72" stop-color="#cfcfcf" />
+        <stop offset="0.88" stop-color="#9c9c9c" />
+        <stop offset="1" stop-color="#3c3c3c" />
+      </radialGradient>
+      <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f5e3ad" />
+        <stop offset="0.3" stop-color="#d7b46d" />
+        <stop offset="0.55" stop-color="#a88140" />
+        <stop offset="0.75" stop-color="#e9cf8f" />
+        <stop offset="1" stop-color="#9b7537" />
+      </linearGradient>
+
+      <!-- Converte o mapa de altura (tons de cinza) em cera bordô iluminada -->
+      <filter id="cera-relevo" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lum" />
+        <feGaussianBlur in="lum" stdDeviation="1.5" result="lumSuave" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11" result="ruido" />
+        <feComposite in="lumSuave" in2="ruido" operator="arithmetic" k1="0" k2="1" k3="0.07" k4="0" result="altura" />
+        <feDiffuseLighting in="altura" surfaceScale="7" diffuseConstant="1.05" lighting-color="#ffffff" result="difusa">
+          <feDistantLight azimuth="225" elevation="52" />
+        </feDiffuseLighting>
+        <feSpecularLighting in="altura" surfaceScale="7" specularConstant="0.95" specularExponent="34" lighting-color="#ffe4e8" result="especular">
+          <feDistantLight azimuth="225" elevation="44" />
+        </feSpecularLighting>
+        <feComposite in="especular" in2="SourceAlpha" operator="in" result="brilho" />
+        <feFlood flood-color="#80182c" result="cor" />
+        <feComposite in="cor" in2="difusa" operator="arithmetic" k1="1.32" k2="0" k3="0" k4="0" result="sombreada" />
+        <feComposite in="sombreada" in2="brilho" operator="arithmetic" k1="0" k2="1" k3="0.7" k4="0" result="final" />
+        <feComposite in="final" in2="SourceAlpha" operator="in" />
+      </filter>
+
+      <!-- Folha de ouro pintada sobre o relevo -->
+      <filter id="ouro-relevo" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.55" result="a" />
+        <feSpecularLighting in="a" surfaceScale="2.2" specularConstant="1.1" specularExponent="16" lighting-color="#fff4d6" result="s">
+          <feDistantLight azimuth="225" elevation="42" />
+        </feSpecularLighting>
+        <feComposite in="s" in2="SourceAlpha" operator="in" result="s2" />
+        <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0" result="ouroBrilho" />
+        <feOffset in="SourceAlpha" dx="0.5" dy="0.9" result="o" />
+        <feGaussianBlur in="o" stdDeviation="0.5" result="ob" />
+        <feFlood flood-color="#1e0207" flood-opacity="0.7" />
+        <feComposite in2="ob" operator="in" result="sombra" />
+        <feMerge><feMergeNode in="sombra" /><feMergeNode in="ouroBrilho" /></feMerge>
+      </filter>
+
+      <!-- Gravação em folha de ouro sobre o papel -->
+      <filter id="ouro-papel" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="0.6" stdDeviation="0.3" flood-color="#5a3d14" flood-opacity="0.45" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ================= ABERTURA ================= -->
+  <div id="abertura" role="dialog" aria-modal="true" aria-label="Envelope do convite de formatura">
+    <div class="cena">
+      <div class="envelope">
+        <div class="env-camada env-forro" aria-hidden="true"></div>
+
+        <div class="env-cartao" aria-hidden="true">
+          <div class="monograma" data-monograma></div>
+          <p class="env-cartao-nome folha-ouro-texto">Luara Santana<br />de Sousa</p>
+          <p class="env-cartao-linha">Formatura em Odontologia</p>
+          <p class="env-cartao-data">Janeiro de 2027</p>
         </div>
-        <span class="open-hint">Toque no lacre para abrir</span>
+
+        <div class="env-camada env-frente" aria-hidden="true">
+          <div class="peca lado esq"><i></i></div>
+          <div class="peca lado dir"><i></i></div>
+          <div class="peca base"><i></i></div>
+        </div>
+
+        <div class="env-aba" aria-hidden="true">
+          <div class="aba-face fora"><i></i></div>
+          <div class="aba-face dentro"><i></i></div>
+        </div>
+
+        <button class="lacre-botao" id="abrir" type="button" aria-label="Romper o lacre e abrir o convite">
+          <span class="metade esq lacre" data-lacre></span>
+          <span class="metade dir lacre" data-lacre></span>
+        </button>
       </div>
     </div>
+    <p class="abertura-dica">Toque no lacre para abrir</p>
   </div>
 
-  <!-- ================= CONTEÚDO DO CONVITE ================= -->
-  <main class="invitation-shell paper-texture">
+  <!-- ================= CONVITE ================= -->
+  <main class="convite">
+    <div class="topo-aba" aria-hidden="true">
+      <i></i>
+      <div class="monograma" data-monograma></div>
+    </div>
 
-    <header class="top-banner">
-      <p class="eyebrow">Convite de Formatura</p>
-      <div class="mini-seal-header">
-        <div class="wax-seal">
-          <span class="wax-seal-text">LS</span>
+    <section class="foto-secao surgir" aria-label="Foto da formanda">
+      <div class="ramo esq" data-ramo aria-hidden="true"></div>
+      <div class="arco">
+        <div class="arco-interno">
+          <img src="images/foto-luara.jpg" alt="Luara Santana de Sousa de beca e capelo, segurando o canudo de Odontologia" width="854" height="1280" />
         </div>
       </div>
-    </header>
-
-    <!-- 1. FOTO -->
-    <section class="photo-section fade-in">
-      <div class="photo-frame">
-        <!-- Coloque a foto da Luara na mesma pasta com o nome foto-luara.jpg -->
-        <img src="foto-luara.jpg" alt="Dra. Luara Santana de Sousa" />
-      </div>
+      <div class="ramo dir" data-ramo aria-hidden="true"></div>
     </section>
 
-    <!-- 2. NOME E TÍTULO -->
-    <section class="hero-identity fade-in">
-      <h1 class="graduate-name">Dra. Luara Santana de Sousa</h1>
-      <p class="graduate-role">Cirurgiã Dentista</p>
+    <section class="identidade surgir">
+      <h1 class="nome folha-ouro-texto">Dra. Luara Santana de Sousa</h1>
+      <p class="profissao">Cirurgiã-Dentista</p>
+      <div class="filete" aria-hidden="true"><span></span></div>
     </section>
 
-    <!-- 3. VERSÍCULO -->
-    <section class="verse-card fade-in">
-      <p class="verse-text">“Para que todos vejam, saibam, considerem e compreendam que a mão do SENHOR fez isso”.</p>
-      <p class="verse-ref">(Isaías 41:20)</p>
+    <blockquote class="versiculo moldura surgir">
+      <span class="canto tl" data-canto aria-hidden="true"></span>
+      <span class="canto tr" data-canto aria-hidden="true"></span>
+      <span class="canto bl" data-canto aria-hidden="true"></span>
+      <span class="canto br" data-canto aria-hidden="true"></span>
+      <p class="versiculo-texto">&ldquo;Para que todos vejam, saibam, considerem e compreendam que a mão do SENHOR fez isso&rdquo;.</p>
+      <p class="versiculo-ref">(Isaías 41:20)</p>
+    </blockquote>
+
+    <section class="convite-frase surgir">
+      <svg class="arabesco" viewBox="0 0 240 24" data-arabesco aria-hidden="true"></svg>
+      <p>Com imensa alegria, convido você para celebrar comigo a realização de um grande sonho!</p>
+      <svg class="arabesco" viewBox="0 0 240 24" data-arabesco aria-hidden="true"></svg>
     </section>
 
-    <!-- 4. AGRADECIMENTOS -->
-    <section class="section fade-in">
-      <h2 class="section-title">Agradecimentos</h2>
-      <p class="gratitude-text">
-        A Deus, por ser a minha força e sustento em cada passo dessa caminhada. À minha família, pelo amor incondicional, apoio e orações que me trouxeram até aqui. Aos mestres e amigos, por compartilharem aprendizados e tornarem essa jornada ainda mais especial. Essa conquista é nossa!
-      </p>
-      <div class="divider">✦</div>
-      <p class="invite-call">
-        Com imensa alegria, convido você para celebrar comigo a realização de um grande sonho!
-      </p>
-    </section>
-
-    <!-- 5. CONTAGEM REGRESSIVA -->
-    <section class="section fade-in">
-      <h2 class="section-title">Contagem Regressiva</h2>
-      <div class="countdown-grid" id="countdown">
-        <div class="countdown-item">
-          <span class="countdown-number" id="cd-days">00</span>
-          <span class="countdown-label">Dias</span>
+    <section class="contagem cartao surgir" aria-labelledby="titulo-contagem">
+      <h2 class="titulo-secao" id="titulo-contagem">Contagem Regressiva</h2>
+      <div class="relogio" role="timer" aria-live="off">
+        <div class="anel">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle class="anel-trilho" cx="30" cy="30" r="27" /><circle class="anel-progresso" cx="30" cy="30" r="27" data-anel="dias" /></svg>
+          <span class="anel-numero" id="cd-dias">00</span>
+          <span class="anel-rotulo">Dias</span>
         </div>
-        <div class="countdown-item">
-          <span class="countdown-number" id="cd-hours">00</span>
-          <span class="countdown-label">Horas</span>
+        <span class="relogio-sep" aria-hidden="true"></span>
+        <div class="anel">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle class="anel-trilho" cx="30" cy="30" r="27" /><circle class="anel-progresso" cx="30" cy="30" r="27" data-anel="horas" /></svg>
+          <span class="anel-numero" id="cd-horas">00</span>
+          <span class="anel-rotulo">Horas</span>
         </div>
-        <div class="countdown-item">
-          <span class="countdown-number" id="cd-mins">00</span>
-          <span class="countdown-label">Min</span>
+        <span class="relogio-sep" aria-hidden="true"></span>
+        <div class="anel">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle class="anel-trilho" cx="30" cy="30" r="27" /><circle class="anel-progresso" cx="30" cy="30" r="27" data-anel="min" /></svg>
+          <span class="anel-numero" id="cd-min">00</span>
+          <span class="anel-rotulo">Min</span>
         </div>
-        <div class="countdown-item">
-          <span class="countdown-number" id="cd-secs">00</span>
-          <span class="countdown-label">Seg</span>
+        <span class="relogio-sep" aria-hidden="true"></span>
+        <div class="anel">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle class="anel-trilho" cx="30" cy="30" r="27" /><circle class="anel-progresso" cx="30" cy="30" r="27" data-anel="seg" /></svg>
+          <span class="anel-numero" id="cd-seg">00</span>
+          <span class="anel-rotulo">Seg</span>
         </div>
       </div>
     </section>
 
-    <!-- 6. A PROGRAMAÇÃO -->
-    <section class="section fade-in">
-      <h2 class="section-title">A Programação</h2>
+    <section class="secao" aria-labelledby="titulo-programacao">
+      <div class="cabecalho-ornado surgir">
+        <svg viewBox="0 0 50 16" data-voluta aria-hidden="true"></svg>
+        <h2 class="titulo-secao" id="titulo-programacao">A Programação</h2>
+        <svg class="inv" viewBox="0 0 50 16" data-voluta aria-hidden="true"></svg>
+      </div>
 
-      <!-- Culto Ecumênico -->
-      <article class="event-card">
-        <h3 class="event-title">Culto Ecumênico</h3>
-        <p class="event-detail"><strong>Data:</strong> 28 de janeiro de 2027</p>
-        <p class="event-detail"><strong>Horário:</strong> 19:00h</p>
-        <p class="event-detail"><strong>Local:</strong> Catedral do Sagrado Coração de Jesus Cristo Rei</p>
-        <p class="event-detail"><strong>Endereço:</strong> Praça Dom Malan, 2317, Centro — Petrolina - PE</p>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Catedral+do+Sagrado+Coracao+de+Jesus+Cristo+Rei+Praca+Dom+Malan+2317+Petrolina+PE" target="_blank" rel="noopener noreferrer">
-          📍 Ver no Mapa
-        </a>
+      <article class="evento cartao surgir">
+        <h3 class="evento-titulo">Culto Ecumênico</h3>
+        <p class="evento-linha"><svg data-icone="calendario" aria-hidden="true"></svg><span>28 de Janeiro de 2027<span class="barra" aria-hidden="true"></span>19:00h</span></p>
+        <p class="evento-linha"><svg data-icone="pino" aria-hidden="true"></svg><span>Catedral do Sagrado Coração de Jesus Cristo Rei<br />Praça Dom Malan, 2317, Centro — Petrolina - PE</span></p>
+        <a class="btn-mapa" href="https://www.google.com/maps/search/?api=1&query=Catedral+do+Sagrado+Coracao+de+Jesus+Cristo+Rei+Praca+Dom+Malan+2317+Petrolina+PE" target="_blank" rel="noopener noreferrer"><svg data-icone="pino-cheio" aria-hidden="true"></svg>Ver no Mapa<span class="sr-only"> — Culto Ecumênico (abre em nova aba)</span></a>
       </article>
 
-      <!-- Colação de Grau (sem horário conforme solicitado) -->
-      <article class="event-card">
-        <h3 class="event-title">Colação de Grau</h3>
-        <p class="event-detail"><strong>Data:</strong> 29 de janeiro de 2027</p>
-        <p class="event-detail"><strong>Local:</strong> Univasf — Juazeiro</p>
-        <p class="event-detail"><strong>Endereço:</strong> Av. Antônio Carlos Magalhães, 510, Santo Antônio (Country Club) — Juazeiro - BA</p>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=UNIVASF+Av+Antonio+Carlos+Magalhaes+510+Juazeiro+BA" target="_blank" rel="noopener noreferrer">
-          📍 Ver no Mapa
-        </a>
+      <article class="evento cartao surgir">
+        <h3 class="evento-titulo">Colação de Grau</h3>
+        <p class="evento-linha"><svg data-icone="calendario" aria-hidden="true"></svg><span>29 de Janeiro de 2027</span></p>
+        <p class="evento-linha"><svg data-icone="pino" aria-hidden="true"></svg><span>Univasf — Juazeiro<br />Av. Antônio Carlos Magalhães, 510, Santo Antônio (Country Club) — Juazeiro - BA</span></p>
+        <a class="btn-mapa" href="https://www.google.com/maps/search/?api=1&query=UNIVASF+Av+Antonio+Carlos+Magalhaes+510+Juazeiro+BA" target="_blank" rel="noopener noreferrer"><svg data-icone="pino-cheio" aria-hidden="true"></svg>Ver no Mapa<span class="sr-only"> — Colação de Grau (abre em nova aba)</span></a>
       </article>
 
-      <!-- Recepção -->
-      <article class="event-card">
-        <h3 class="event-title">Recepção</h3>
-        <p class="event-detail"><strong>Data:</strong> 30 de janeiro de 2027</p>
-        <p class="event-detail"><strong>Horário:</strong> 12:00h</p>
-        <p class="event-detail"><strong>Local:</strong> Boi &amp; Brasa — Juá Garden Shopping</p>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Boi+e+Brasa+Jua+Garden+Shopping+Juazeiro+BA" target="_blank" rel="noopener noreferrer">
-          📍 Ver no Mapa
-        </a>
+      <article class="evento cartao surgir">
+        <h3 class="evento-titulo">Recepção</h3>
+        <p class="evento-linha"><svg data-icone="calendario" aria-hidden="true"></svg><span>30 de Janeiro de 2027<span class="barra" aria-hidden="true"></span>12:00h</span></p>
+        <p class="evento-linha"><svg data-icone="pino" aria-hidden="true"></svg><span>Boi &amp; Brasa — Juá Garden Shopping</span></p>
+        <a class="btn-mapa" href="https://www.google.com/maps/search/?api=1&query=Boi+e+Brasa+Jua+Garden+Shopping+Juazeiro+BA" target="_blank" rel="noopener noreferrer"><svg data-icone="pino-cheio" aria-hidden="true"></svg>Ver no Mapa<span class="sr-only"> — Recepção (abre em nova aba)</span></a>
       </article>
     </section>
 
-    <!-- 7. CONFIRMAÇÃO DE PRESENÇA E MENSAGEM ESPECIAL -->
-    <section class="section fade-in" id="confirmacao">
-      <h2 class="section-title">Confirmação de Presença</h2>
-      <div class="rsvp-box">
-        <form id="rsvp-form">
-          <div class="form-group">
-            <label for="guest-name">Seu nome</label>
-            <input type="text" id="guest-name" class="form-control" placeholder="Digite seu nome completo" required />
-          </div>
-
-          <div class="form-group">
-            <label for="guest-status">Você estará presente?</label>
-            <select id="guest-status" class="form-control" required>
-              <option value="Sim, com certeza estarei presente!">Sim, com certeza estarei presente!</option>
-              <option value="Infelizmente não poderei comparecer.">Infelizmente não poderei comparecer.</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="guest-message">Mensagem especial para a formanda</label>
-            <textarea id="guest-message" class="form-control" placeholder="Deixe uma mensagem de carinho para a Luara..."></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary">Enviar Confirmação</button>
-        </form>
-      </div>
+    <section class="secao" aria-labelledby="titulo-agradecimentos">
+      <article class="carta moldura surgir">
+        <span class="canto tl" data-canto aria-hidden="true"></span>
+        <span class="canto tr" data-canto aria-hidden="true"></span>
+        <span class="canto bl" data-canto aria-hidden="true"></span>
+        <span class="canto br" data-canto aria-hidden="true"></span>
+        <h2 class="titulo-secao" id="titulo-agradecimentos">Agradecimentos</h2>
+        <svg class="arabesco" viewBox="0 0 240 24" data-arabesco aria-hidden="true"></svg>
+        <p class="abertura-carta">Uma caminhada feita de sonhos, desafios, renúncias e muitas bênçãos.</p>
+        <p>A Deus, toda a minha gratidão por ter guiado meus passos e me sustentado em todos os momentos.</p>
+        <p>Aos meus pais, pela confiança depositada em mim e pelo amor incondicional.</p>
+        <p>À minha família e a todos que estiveram ao meu lado durante esses anos, por fazerem parte dessa história.</p>
+        <p>Encerro esse ciclo com o coração cheio de gratidão e com a certeza de que Deus esteve presente em cada detalhe. <span class="destaque">Por onde eu andei, Ele já tinha ido antes.</span></p>
+        <p>Aos próximos passos, seguirei confiando que o extraordinário virá, e será lindo!</p>
+        <p class="assinatura folha-ouro-texto">Luara</p>
+      </article>
     </section>
 
-    <!-- 8. LACRE FINAL -->
-    <footer class="footer fade-in">
-      <div class="wax-seal">
-        <span class="wax-seal-text">LS</span>
+    <section class="secao" id="confirmar" aria-labelledby="titulo-confirmacao">
+      <div class="cabecalho-ornado surgir">
+        <svg viewBox="0 0 50 16" data-voluta aria-hidden="true"></svg>
+        <h2 class="titulo-secao" id="titulo-confirmacao">Confirme sua Presença</h2>
+        <svg class="inv" viewBox="0 0 50 16" data-voluta aria-hidden="true"></svg>
       </div>
-      <p class="footer-name">Dra. Luara Santana de Sousa</p>
-      <p class="footer-role">Cirurgiã Dentista</p>
+      <p class="confirmacao-intro surgir">Marque abaixo cada momento em que estará comigo. Sua presença tornará esse dia ainda mais especial.</p>
+
+      <form class="formulario cartao surgir" id="form-presenca" novalidate>
+        <div class="campo">
+          <label for="convidado-nome">Nome completo</label>
+          <input type="text" id="convidado-nome" name="nome" autocomplete="name" maxlength="80" placeholder="Digite seu nome" required />
+        </div>
+
+        <div class="campo">
+          <label for="convidado-pessoas">Quantas pessoas, incluindo você?</label>
+          <select id="convidado-pessoas" name="pessoas">
+            <option value="1">Somente eu</option>
+            <option value="2">2 pessoas</option>
+            <option value="3">3 pessoas</option>
+            <option value="4">4 pessoas</option>
+            <option value="5">5 pessoas</option>
+          </select>
+        </div>
+
+        <fieldset class="eventos-rsvp">
+          <legend class="rotulo">Em quais eventos você estará?</legend>
+          <div data-opcoes-eventos></div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="convidado-obs">Observação (opcional)</label>
+          <input type="text" id="convidado-obs" name="obs" maxlength="140" placeholder="Ex.: restrição alimentar, nomes dos acompanhantes" />
+        </div>
+
+        <p class="aviso-form" id="aviso-presenca" role="alert"></p>
+        <button type="submit" class="btn btn-bordo">Enviar Confirmação</button>
+      </form>
+
+      <div class="ou surgir" aria-hidden="true">e se desejar</div>
+      <button class="btn btn-ouro surgir" type="button" id="abrir-mensagem">Deixar Mensagem Especial</button>
+    </section>
+
+    <footer class="rodape">
+      <div class="ramo esq" data-ramo aria-hidden="true"></div>
+      <div class="ramo dir" data-ramo aria-hidden="true"></div>
+      <div class="rodape-linha" aria-hidden="true"></div>
+      <div class="lacre" data-lacre aria-hidden="true"></div>
+      <p class="rodape-nome">Dra. Luara Santana de Sousa<span class="ponto" aria-hidden="true">•</span>Cirurgiã-Dentista</p>
+      <p class="rodape-frase">Contamos com a sua presença!</p>
     </footer>
-
   </main>
 
+  <dialog id="dialogo-mensagem" aria-labelledby="titulo-mensagem">
+    <div class="dialogo-cartao moldura">
+      <button class="fechar" type="button" data-fechar aria-label="Fechar">&times;</button>
+      <h2 class="titulo-secao" id="titulo-mensagem">Mensagem Especial</h2>
+      <form id="form-mensagem">
+        <div class="campo">
+          <label for="msg-nome">Seu nome</label>
+          <input type="text" id="msg-nome" name="nome" autocomplete="name" maxlength="80" placeholder="Digite seu nome" required />
+        </div>
+        <div class="campo">
+          <label for="msg-texto">Sua mensagem para a Luara</label>
+          <textarea id="msg-texto" name="mensagem" maxlength="800" placeholder="Deixe aqui uma mensagem de carinho..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-bordo">Enviar Mensagem</button>
+      </form>
+    </div>
+  </dialog>
+
   <script>
-    // ======= CONFIGURAÇÃO: TROQUE PELO NÚMERO DO WHATSAPP DA LUARA (com DDI 55 + DDD) =======
+    // Número do WhatsApp da Luara (DDI 55 + DDD + número)
     const WHATSAPP_NUMBER = "5587999999999";
 
-    // ======= Abertura do Envelope =======
-    const overlay = document.getElementById("envelope-overlay");
-    const openBtn = document.getElementById("open-btn");
+    const EVENTOS = [
+      { id: "culto", nome: "Culto Ecumênico", data: "28 de janeiro de 2027 • 19:00h" },
+      { id: "colacao", nome: "Colação de Grau", data: "29 de janeiro de 2027" },
+      { id: "recepcao", nome: "Recepção", data: "30 de janeiro de 2027 • 12:00h" },
+    ];
 
-    function openEnvelope() {
-      overlay.classList.add("opening");
-      setTimeout(() => {
-        overlay.classList.add("opened");
-        revealSections();
-      }, 900);
+    const rad = (g) => (g * Math.PI) / 180;
+
+    // ---------- Lacre de cera (mapa de altura iluminado) ----------
+    function contornoCera(cx, cy, base) {
+      let d = "";
+      for (let g = 0; g <= 360; g += 2) {
+        const t = rad(g);
+        const r = base + 3.2 * Math.sin(7 * t + 0.6) + 2.4 * Math.sin(4 * t + 2.1) + 1.4 * Math.sin(11 * t + 0.3) + 0.8 * Math.sin(17 * t + 1.2);
+        d += (g === 0 ? "M" : "L") + (cx + r * Math.cos(t)).toFixed(2) + " " + (cy + r * Math.sin(t)).toFixed(2);
+      }
+      return d + "Z";
     }
 
-    openBtn.addEventListener("click", openEnvelope);
-    openBtn.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") openEnvelope();
+    function folha(x, y, angulo, L, W) {
+      return `<path transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${angulo.toFixed(1)})" d="M0 0Q${L * 0.45} ${-W} ${L} 0Q${L * 0.45} ${W} 0 0Z"/>`;
+    }
+
+    function louro(cx, cy, R, inicio, fim, qtd, tamanho, lado, cor) {
+      const passo = (fim - inicio) / (qtd - 1);
+      const p0 = [cx + R * Math.cos(rad(inicio)), cy + R * Math.sin(rad(inicio))];
+      const p1 = [cx + R * Math.cos(rad(fim)), cy + R * Math.sin(rad(fim))];
+      const sweep = lado > 0 ? 1 : 0;
+      let folhas = "";
+      for (let i = 0; i < qtd; i++) {
+        const a = inicio + passo * i;
+        const x = cx + R * Math.cos(rad(a));
+        const y = cy + R * Math.sin(rad(a));
+        const tangente = a + 90 * lado;
+        const escala = 0.75 + 0.25 * (1 - i / qtd);
+        folhas += folha(x, y, tangente - 38, tamanho * escala, tamanho * 0.32 * escala);
+        folhas += folha(x, y, tangente + 38, tamanho * escala, tamanho * 0.32 * escala);
+      }
+      folhas += folha(p1[0], p1[1], fim + 90 * lado, tamanho * 0.9, tamanho * 0.3);
+      return `<path d="M${p0[0].toFixed(2)} ${p0[1].toFixed(2)}A${R} ${R} 0 0 ${sweep} ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}" fill="none" stroke="${cor}" stroke-width="${(tamanho * 0.12).toFixed(2)}" stroke-linecap="round"/><g fill="${cor}">${folhas}</g>`;
+    }
+
+    function monogramaLS(cor, cx = 100, cy = 100) {
+      return `${louro(cx, cy, 46, 118, 200, 6, 11, 1, cor)}${louro(cx, cy, 46, 62, -20, 6, 11, -1, cor)}
+        <text x="${cx - 11}" y="${cy + 19}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="600" font-size="66" fill="${cor}">L</text>
+        <text x="${cx + 13}" y="${cy + 30}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="600" font-size="58" fill="${cor}">S</text>`;
+    }
+
+    function svgLacre() {
+      return `<svg viewBox="-4 -4 208 208" aria-hidden="true" focusable="false">
+        <g filter="url(#cera-relevo)">
+          <path d="${contornoCera(100, 100, 92)}" fill="url(#cera-altura)"/>
+          <circle cx="100" cy="100" r="67" fill="none" stroke="#f4f4f4" stroke-width="9"/>
+          <circle cx="100" cy="100" r="62" fill="#5e5e5e"/>
+          <circle cx="100" cy="100" r="55" fill="none" stroke="#8e8e8e" stroke-width="2"/>
+          <g>${monogramaLS("#a2a2a2")}</g>
+        </g>
+        <g filter="url(#ouro-relevo)">
+          <circle cx="100" cy="100" r="55" fill="none" stroke="url(#ouro)" stroke-width="1.1"/>
+          ${monogramaLS("url(#ouro)")}
+        </g>
+      </svg>`;
+    }
+
+    document.querySelectorAll("[data-lacre]").forEach((el) => { el.innerHTML = svgLacre(); });
+
+    // Monograma em folha de ouro gravado no papel
+    document.querySelectorAll("[data-monograma]").forEach((el) => {
+      el.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g filter="url(#ouro-papel)">
+        <circle cx="100" cy="100" r="60" fill="none" stroke="url(#ouro)" stroke-width="2"/>
+        <circle cx="100" cy="100" r="66" fill="none" stroke="url(#ouro)" stroke-width="0.8"/>
+        ${monogramaLS("url(#ouro)")}</g></svg>`;
     });
 
-    // ======= Animação de entrada ao rolar =======
-    function revealSections() {
-      const elements = document.querySelectorAll(".fade-in");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      elements.forEach((el) => observer.observe(el));
+    // ---------- Ramos florais em folha de ouro ----------
+    function svgRamo() {
+      let s = `<svg viewBox="0 0 120 200" aria-hidden="true" focusable="false"><g fill="none" stroke="url(#ouro)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">`;
+      s += `<path d="M96 198C82 160 60 128 40 92C28 70 22 46 26 18"/>`;
+      s += `<path d="M62 132C48 122 34 120 20 124"/><path d="M48 104C60 92 74 88 88 90"/>`;
+      const folhas = [[86, 172, -120, 22], [74, 150, -40, 20], [58, 124, -130, 20], [50, 108, -30, 18], [38, 84, -125, 18], [32, 64, -45, 16], [26, 44, -115, 14], [34, 124, 190, 16], [80, 89, -10, 16]];
+      folhas.forEach(([x, y, a, L]) => {
+        s += `<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0Q${L * 0.45} ${-L * 0.36} ${L} 0Q${L * 0.45} ${L * 0.36} 0 0Z" fill="rgba(226,200,142,.18)"/>`;
+        s += `<path transform="translate(${x} ${y}) rotate(${a})" d="M2 0L${L * 0.85} 0" stroke-width=".6"/>`;
+      });
+      const flor = (cx, cy, r) => {
+        let f = "";
+        for (let i = 0; i < 5; i++) {
+          f += `<ellipse cx="${cx}" cy="${cy - r * 0.9}" rx="${r * 0.55}" ry="${r * 0.9}" transform="rotate(${i * 72} ${cx} ${cy})" fill="rgba(226,200,142,.15)"/>`;
+        }
+        return f + `<circle cx="${cx}" cy="${cy}" r="${r * 0.32}" fill="url(#ouro)" stroke="none"/>`;
+      };
+      s += flor(26, 16, 9) + flor(18, 124, 7) + flor(90, 90, 6);
+      s += `<circle cx="44" cy="30" r="2"/><circle cx="12" cy="40" r="1.6"/><circle cx="100" cy="76" r="1.6"/>`;
+      return s + `</g></svg>`;
+    }
+    document.querySelectorAll("[data-ramo]").forEach((el) => { el.innerHTML = svgRamo(); });
+
+    // ---------- Arabescos, volutas e cantos ----------
+    const metadeArabesco = `<path d="M120 12C108 12 104 4 96 4C90 4 87 9 90 12C93 15 98 12 96 9" /><path d="M96 12H62C54 12 50 7 44 7C39 7 37 11 40 13" /><path d="M62 12C70 16 74 20 82 18" /><path d="M44 12H4" stroke-opacity=".7"/>`;
+    document.querySelectorAll("[data-arabesco]").forEach((el) => {
+      el.innerHTML = `<g fill="none" stroke="url(#ouro)" stroke-width="1.1" stroke-linecap="round">${metadeArabesco}<g transform="translate(240 0) scale(-1 1)">${metadeArabesco}</g></g>
+        <path d="M120 3L124 12L120 21L116 12Z" fill="url(#ouro)"/>`;
+    });
+
+    document.querySelectorAll("[data-voluta]").forEach((el) => {
+      el.innerHTML = `<g fill="none" stroke="url(#ouro)" stroke-width="1.2" stroke-linecap="round">
+        <path d="M2 8C10 2 16 2 20 6C23 9 21 13 17 12C14 11 15 8 17 8"/>
+        <path d="M20 8C28 14 36 14 48 8"/><path d="M30 11C33 6 38 4 42 5"/></g>`;
+    });
+
+    document.querySelectorAll("[data-canto]").forEach((el) => {
+      el.innerHTML = `<svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="url(#ouro)" stroke-width="1.1" stroke-linecap="round">
+        <path d="M7 21V9C7 7.9 7.9 7 9 7H21"/><path d="M3 14C3 8 8 3 14 3"/><circle cx="7" cy="7" r="2.2" fill="url(#ouro)"/></g></svg>`;
+    });
+
+    // ---------- Ícones ----------
+    const icones = {
+      calendario: `<rect x="3" y="4.5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7 13h2M11 13h2M15 13h2M7 16.5h2M11 16.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
+      pino: `<path d="M12 21.5s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z" fill="currentColor" opacity=".9"/><circle cx="12" cy="9.5" r="2.6" fill="#fbf7f0"/>`,
+      "pino-cheio": `<path d="M12 21.5s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#6b1a2e"/>`,
+    };
+    document.querySelectorAll("[data-icone]").forEach((el) => {
+      el.setAttribute("viewBox", "0 0 24 24");
+      el.innerHTML = icones[el.dataset.icone];
+    });
+
+    // ---------- Opções de presença por evento ----------
+    const iconeSim = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const iconeNao = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    document.querySelector("[data-opcoes-eventos]").innerHTML = EVENTOS.map((ev) => `
+      <div class="opcao-evento" role="radiogroup" aria-labelledby="ev-${ev.id}-titulo">
+        <p class="opcao-evento-titulo" id="ev-${ev.id}-titulo">${ev.nome}</p>
+        <p class="opcao-evento-data">${ev.data}</p>
+        <div class="escolha">
+          <label><input type="radio" name="${ev.id}" value="sim" /><span class="sim">${iconeSim}Estarei presente</span></label>
+          <label><input type="radio" name="${ev.id}" value="nao" /><span class="nao">${iconeNao}Não poderei</span></label>
+        </div>
+      </div>`).join("");
+
+    // ---------- Abertura do envelope ----------
+    const abertura = document.getElementById("abertura");
+    const botaoAbrir = document.getElementById("abrir");
+    const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    botaoAbrir.addEventListener("click", () => {
+      if (abertura.classList.contains("rompendo")) return;
+      const etapas = reduzido
+        ? [["rompendo", 0], ["abrindo", 0], ["aba-atras", 0], ["saindo", 0], ["revelado", 50]]
+        : [["rompendo", 0], ["abrindo", 550], ["aba-atras", 1100], ["saindo", 1250], ["revelado", 2700]];
+      etapas.forEach(([classe, atraso]) => setTimeout(() => abertura.classList.add(classe), atraso));
+      setTimeout(() => {
+        document.body.classList.remove("locked");
+        revelarSecoes();
+      }, reduzido ? 60 : 2750);
+      setTimeout(() => { abertura.hidden = true; }, reduzido ? 200 : 3800);
+    });
+
+    function revelarSecoes() {
+      const observer = new IntersectionObserver((entradas) => {
+        entradas.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visivel");
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".surgir").forEach((el) => observer.observe(el));
     }
 
-    // ======= Contagem Regressiva para 28/01/2027 19:00 =======
-    const targetDate = new Date("2027-01-28T19:00:00-03:00").getTime();
+    // ---------- Contagem regressiva (28/01/2027 19:00, horário de Brasília) ----------
+    const alvo = new Date("2027-01-28T19:00:00-03:00").getTime();
+    const circunferencia = 2 * Math.PI * 27;
+    const aneis = {};
+    document.querySelectorAll("[data-anel]").forEach((c) => {
+      c.style.strokeDasharray = circunferencia.toFixed(2);
+      aneis[c.dataset.anel] = c;
+    });
 
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = targetDate - now;
+    function preencher(nome, fracao) {
+      aneis[nome].style.strokeDashoffset = (circunferencia * (1 - Math.max(0.02, Math.min(1, fracao)))).toFixed(2);
+    }
 
-      if (distance <= 0) {
-        document.getElementById("cd-days").textContent = "00";
-        document.getElementById("cd-hours").textContent = "00";
-        document.getElementById("cd-mins").textContent = "00";
-        document.getElementById("cd-secs").textContent = "00";
+    function atualizarContagem() {
+      const restante = Math.max(0, alvo - Date.now());
+      const dias = Math.floor(restante / 86400000);
+      const horas = Math.floor((restante % 86400000) / 3600000);
+      const min = Math.floor((restante % 3600000) / 60000);
+      const seg = Math.floor((restante % 60000) / 1000);
+      const pad = (n) => String(n).padStart(2, "0");
+      document.getElementById("cd-dias").textContent = pad(dias);
+      document.getElementById("cd-horas").textContent = pad(horas);
+      document.getElementById("cd-min").textContent = pad(min);
+      document.getElementById("cd-seg").textContent = pad(seg);
+      preencher("dias", dias / 60);
+      preencher("horas", horas / 24);
+      preencher("min", min / 60);
+      preencher("seg", seg / 60);
+    }
+
+    atualizarContagem();
+    setInterval(atualizarContagem, 1000);
+
+    // ---------- Envio via WhatsApp ----------
+    const enviarWhatsApp = (texto) => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+
+    const formPresenca = document.getElementById("form-presenca");
+    const aviso = document.getElementById("aviso-presenca");
+
+    formPresenca.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dados = new FormData(formPresenca);
+      const nome = String(dados.get("nome") || "").trim();
+      const pessoas = Number(dados.get("pessoas")) || 1;
+      const obs = String(dados.get("obs") || "").trim();
+
+      if (!nome) {
+        aviso.textContent = "Por favor, informe seu nome.";
+        document.getElementById("convidado-nome").focus();
         return;
       }
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // ======= Envio RSVP via WhatsApp =======
-    document.getElementById("rsvp-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const name = document.getElementById("guest-name").value.trim();
-      const status = document.getElementById("guest-status").value;
-      const message = document.getElementById("guest-message").value.trim();
-
-      let text = `Olá, Luara! Sou *${name}*.
-`;
-      text += `*Confirmação:* ${status}`;
-      if (message) {
-        text += `
-
-*Mensagem especial:*
-${message}`;
+      const pendente = EVENTOS.find((ev) => !dados.get(ev.id));
+      if (pendente) {
+        aviso.textContent = `Por favor, responda sobre: ${pendente.nome}.`;
+        formPresenca.querySelector(`input[name="${pendente.id}"]`).focus();
+        return;
       }
+      aviso.textContent = "";
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-      window.open(url, "_blank");
+      const linhas = EVENTOS.map((ev) => `• ${ev.nome} (${ev.data}): ${dados.get(ev.id) === "sim" ? "Estarei presente" : "Não poderei comparecer"}`);
+      let texto = `Olá, Luara! Segue minha confirmação de presença para a sua formatura.\n\n*Nome:* ${nome}\n*Pessoas:* ${pessoas === 1 ? "Somente eu" : pessoas}\n\n${linhas.join("\n")}`;
+      if (obs) texto += `\n\n*Observação:* ${obs}`;
+      enviarWhatsApp(texto);
+    });
+
+    const dialogo = document.getElementById("dialogo-mensagem");
+    document.getElementById("abrir-mensagem").addEventListener("click", () => dialogo.showModal());
+    dialogo.querySelector("[data-fechar]").addEventListener("click", () => dialogo.close());
+    dialogo.addEventListener("click", (e) => { if (e.target === dialogo) dialogo.close(); });
+
+    document.getElementById("form-mensagem").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("msg-nome").value.trim();
+      const mensagem = document.getElementById("msg-texto").value.trim();
+      if (!nome || !mensagem) return;
+      enviarWhatsApp(`Olá, Luara! Sou *${nome}* e deixo aqui minha mensagem especial:\n\n${mensagem}`);
+      dialogo.close();
     });
   </script>
 </body>
