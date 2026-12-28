@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite de Formatura — Dra. Luara Santana de Sousa</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #f8f3eb;
+      --cream-dark: #ede3d4;
+      --burgundy: #5e111f;
+      --burgundy-dark: #3d0912;
+      --burgundy-light: #7c1c2e;
+      --gold: #b89558;
+      --gold-light: #d8be8a;
+      --text-dark: #3a2d28;
+      --text-muted: #6e5c55;
+      --shadow-soft: 0 18px 45px rgba(61, 9, 18, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--burgundy-dark);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Sutil textura floral em relevo no papel creme */
+    .paper-texture {
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(184, 149, 88, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(94, 17, 31, 0.04) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23dfd2bf' stroke-width='1.1' stroke-opacity='0.55'%3E%3Cpath d='M90 35c12-18 32-12 28 8 18-8 32 8 18 24 18 6 14 28-6 28 8 18-10 32-26 20-4 20-26 20-30 0-16 12-34-2-26-20-20 0-24-22-6-28-14-16 0-32 18-24-4-20 16-26 28-8z'/%3E%3Ccircle cx='90' cy='82' r='10'/%3E%3Cpath d='M25 140c10-20 30-28 45-18M155 140c-10-20-30-28-45-18M15 25c12 10 18 24 12 38M165 25c-12 10-18 24-12 38'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, auto, 220px 220px;
+    }
+
+    /* ================= TELA DE ABERTURA (ENVELOPE) ================= */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--cream);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+      overflow: hidden;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 2;
+      box-shadow: 0 6px 28px rgba(58, 45, 40, 0.16);
+    }
+
+    .envelope-flap.top {
+      top: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background-color: #f4ece0;
+      transform-origin: top center;
+    }
+
+    .envelope-flap.bottom {
+      bottom: 0;
+      clip-path: polygon(0 100%, 100% 100%, 50% 0);
+      background-color: #f1e8da;
+      transform-origin: bottom center;
+    }
+
+    #envelope-overlay.opening .envelope-flap.top {
+      transform: translateY(-100%) rotateX(35deg);
+    }
+
+    #envelope-overlay.opening .envelope-flap.bottom {
+      transform: translateY(100%) rotateX(-35deg);
+    }
+
+    .seal-container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      cursor: pointer;
+      transition: transform 0.35s ease, opacity 0.4s ease;
+    }
+
+    .seal-container:hover {
+      transform: scale(1.06);
+    }
+
+    #envelope-overlay.opening .seal-container {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .wax-seal {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #8f2136 0%, var(--burgundy) 52%, var(--burgundy-dark) 100%);
+      box-shadow:
+        0 12px 26px rgba(61, 9, 18, 0.42),
+        inset 0 2px 6px rgba(255, 220, 210, 0.28),
+        inset 0 -4px 10px rgba(25, 2, 7, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 3px solid rgba(124, 28, 46, 0.7);
+    }
+
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(216, 190, 138, 0.45);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 47% 53% 49% 51% / 52% 48% 53% 47%;
+      background: transparent;
+      border: 4px solid var(--burgundy);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .wax-seal-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+      line-height: 1;
+      transform: translateY(-1px);
+    }
+
+    .open-hint {
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 500;
+      background: rgba(248, 243, 235, 0.85);
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 149, 88, 0.4);
+      animation: pulseHint 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* ================= CONTAINER PRINCIPAL ================= */
+    .invitation-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-banner {
+      text-align: center;
+      padding: 28px 20px 10px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Pequeno envelope decorativo no topo após abrir */
+    .mini-seal-header {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0 22px;
+      position: relative;
+    }
+
+    .mini-seal-header .wax-seal {
+      width: 68px;
+      height: 68px;
+    }
+
+    .mini-seal-header .wax-seal-text {
+      font-size: 1.45rem;
+    }
+
+    /* Foto da formanda */
+    .photo-section {
+      padding: 0 24px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 3 / 4;
+      border-radius: 160px 160px 18px 18px;
+      padding: 8px;
+      background: linear-gradient(145deg, var(--gold-light), var(--gold));
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 152px 152px 12px 12px;
+      display: block;
+      background-color: var(--cream-dark);
+    }
+
+    /* Nome em uma linha só */
+    .hero-identity {
+      text-align: center;
+      padding: 0 14px;
+      margin-bottom: 22px;
+    }
+
+    .graduate-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.38rem, 5.9vw, 2.05rem);
+      font-weight: 600;
+      color: var(--burgundy);
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .graduate-role {
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto;
+      width: 72%;
+      color: var(--gold);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Versículo */
+    .verse-card {
+      margin: 0 24px 26px;
+      padding: 20px 22px;
+      border: 1px solid rgba(184, 149, 88, 0.45);
+      border-radius: 14px;
+      background: rgba(255, 252, 247, 0.78);
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(94, 17, 31, 0.05);
+    }
+
+    .verse-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .verse-ref {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    /* Agradecimentos */
+    .section {
+      padding: 0 24px 30px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 14px;
+    }
+
+    .gratitude-text {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .invite-call {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--burgundy);
+      padding: 12px 10px 0;
+    }
+
+    /* Contagem regressiva */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .countdown-item {
+      background: rgba(255, 252, 247, 0.9);
+      border: 1.5px solid rgba(94, 17, 31, 0.25);
+      border-radius: 50%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(94, 17, 31, 0.08);
+    }
+
+    .countdown-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1;
+    }
+
+    .countdown-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    /* Programação */
+    .event-card {
+      text-align: left;
+      background: rgba(255, 252, 247, 0.88);
+      border: 1px solid rgba(184, 149, 88, 0.45);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(94, 17, 31, 0.06);
+      position: relative;
+    }
+
+    .event-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--burgundy);
+    }
+
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+
+    .event-detail {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .event-detail strong {
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background-color: var(--burgundy);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .map-btn:hover {
+      background-color: var(--burgundy-light);
+      transform: translateY(-1px);
+    }
+
+    /* RSVP & Mensagem */
+    .rsvp-box {
+      background: rgba(255, 252, 247, 0.9);
+      border: 1px solid rgba(184, 149, 88, 0.45);
+      border-radius: 16px;
+      padding: 22px 20px;
+      text-align: left;
+      box-shadow: 0 10px 26px rgba(94, 17, 31, 0.07);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(184, 149, 88, 0.55);
+      background: #fffdf9;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.86rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--burgundy);
+    }
+
+    textarea.form-control {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(94, 17, 31, 0.28);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    /* Rodapé com Lacre */
+    .footer {
+      text-align: center;
+      padding: 16px 14px 44px;
+    }
+
+    .footer .wax-seal {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+    }
+
+    .footer .wax-seal-text {
+      font-size: 1.6rem;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 5vw, 1.55rem);
+      font-weight: 600;
+      color: var(--burgundy);
+      white-space: nowrap;
+      margin-bottom: 4px;
+    }
+
+    .footer-role {
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Animações sutis */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TELA DE ABERTURA (ENVELOPE) ================= -->
+  <div id="envelope-overlay">
+    <div class="envelope-wrapper">
+      <div class="envelope-flap top paper-texture"></div>
+      <div class="envelope-flap bottom paper-texture"></div>
+      <div class="seal-container" id="open-btn" role="button" tabindex="0" aria-label="Abrir convite">
+        <div class="wax-seal">
+          <span class="wax-seal-text">LS</span>
+        </div>
+        <span class="open-hint">Toque no lacre para abrir</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CONTEÚDO DO CONVITE ================= -->
+  <main class="invitation-shell paper-texture">
+
+    <header class="top-banner">
+      <p class="eyebrow">Convite de Formatura</p>
+      <div class="mini-seal-header">
+        <div class="wax-seal">
+          <span class="wax-seal-text">LS</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. FOTO -->
+    <section class="photo-section fade-in">
+      <div class="photo-frame">
+        <!-- Coloque a foto da Luara na mesma pasta com o nome foto-luara.jpg -->
+        <img src="foto-luara.jpg" alt="Dra. Luara Santana de Sousa" />
+      </div>
+    </section>
+
+    <!-- 2. NOME E TÍTULO -->
+    <section class="hero-identity fade-in">
+      <h1 class="graduate-name">Dra. Luara Santana de Sousa</h1>
+      <p class="graduate-role">Cirurgiã Dentista</p>
+    </section>
+
+    <!-- 3. VERSÍCULO -->
+    <section class="verse-card fade-in">
+      <p class="verse-text">“Para que todos vejam, saibam, considerem e compreendam que a mão do SENHOR fez isso”.</p>
+      <p class="verse-ref">(Isaías 41:20)</p>
+    </section>
+
+    <!-- 4. AGRADECIMENTOS -->
+    <section class="section fade-in">
+      <h2 class="section-title">Agradecimentos</h2>
+      <p class="gratitude-text">
+        A Deus, por ser a minha força e sustento em cada passo dessa caminhada. À minha família, pelo amor incondicional, apoio e orações que me trouxeram até aqui. Aos mestres e amigos, por compartilharem aprendizados e tornarem essa jornada ainda mais especial. Essa conquista é nossa!
+      </p>
+      <div class="divider">✦</div>
+      <p class="invite-call">
+        Com imensa alegria, convido você para celebrar comigo a realização de um grande sonho!
+      </p>
+    </section>
+
+    <!-- 5. CONTAGEM REGRESSIVA -->
+    <section class="section fade-in">
+      <h2 class="section-title">Contagem Regressiva</h2>
+      <div class="countdown-grid" id="countdown">
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-days">00</span>
+          <span class="countdown-label">Dias</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-hours">00</span>
+          <span class="countdown-label">Horas</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-mins">00</span>
+          <span class="countdown-label">Min</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-secs">00</span>
+          <span class="countdown-label">Seg</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. A PROGRAMAÇÃO -->
+    <section class="section fade-in">
+      <h2 class="section-title">A Programação</h2>
+
+      <!-- Culto Ecumênico -->
+      <article class="event-card">
+        <h3 class="event-title">Culto Ecumênico</h3>
+        <p class="event-detail"><strong>Data:</strong> 28 de janeiro de 2027</p>
+        <p class="event-detail"><strong>Horário:</strong> 19:00h</p>
+        <p class="event-detail"><strong>Local:</strong> Catedral do Sagrado Coração de Jesus Cristo Rei</p>
+        <p class="event-detail"><strong>Endereço:</strong> Praça Dom Malan, 2317, Centro — Petrolina - PE</p>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Catedral+do+Sagrado+Coracao+de+Jesus+Cristo+Rei+Praca+Dom+Malan+2317+Petrolina+PE" target="_blank" rel="noopener noreferrer">
+          📍 Ver no Mapa
+        </a>
+      </article>
+
+      <!-- Colação de Grau (sem horário conforme solicitado) -->
+      <article class="event-card">
+        <h3 class="event-title">Colação de Grau</h3>
+        <p class="event-detail"><strong>Data:</strong> 29 de janeiro de 2027</p>
+        <p class="event-detail"><strong>Local:</strong> Univasf — Juazeiro</p>
+        <p class="event-detail"><strong>Endereço:</strong> Av. Antônio Carlos Magalhães, 510, Santo Antônio (Country Club) — Juazeiro - BA</p>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=UNIVASF+Av+Antonio+Carlos+Magalhaes+510+Juazeiro+BA" target="_blank" rel="noopener noreferrer">
+          📍 Ver no Mapa
+        </a>
+      </article>
+
+      <!-- Recepção -->
+      <article class="event-card">
+        <h3 class="event-title">Recepção</h3>
+        <p class="event-detail"><strong>Data:</strong> 30 de janeiro de 2027</p>
+        <p class="event-detail"><strong>Horário:</strong> 12:00h</p>
+        <p class="event-detail"><strong>Local:</strong> Boi &amp; Brasa — Juá Garden Shopping</p>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Boi+e+Brasa+Jua+Garden+Shopping+Juazeiro+BA" target="_blank" rel="noopener noreferrer">
+          📍 Ver no Mapa
+        </a>
+      </article>
+    </section>
+
+    <!-- 7. CONFIRMAÇÃO DE PRESENÇA E MENSAGEM ESPECIAL -->
+    <section class="section fade-in" id="confirmacao">
+      <h2 class="section-title">Confirmação de Presença</h2>
+      <div class="rsvp-box">
+        <form id="rsvp-form">
+          <div class="form-group">
+            <label for="guest-name">Seu nome</label>
+            <input type="text" id="guest-name" class="form-control" placeholder="Digite seu nome completo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="guest-status">Você estará presente?</label>
+            <select id="guest-status" class="form-control" required>
+              <option value="Sim, com certeza estarei presente!">Sim, com certeza estarei presente!</option>
+              <option value="Infelizmente não poderei comparecer.">Infelizmente não poderei comparecer.</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-message">Mensagem especial para a formanda</label>
+            <textarea id="guest-message" class="form-control" placeholder="Deixe uma mensagem de carinho para a Luara..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Enviar Confirmação</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 8. LACRE FINAL -->
+    <footer class="footer fade-in">
+      <div class="wax-seal">
+        <span class="wax-seal-text">LS</span>
+      </div>
+      <p class="footer-name">Dra. Luara Santana de Sousa</p>
+      <p class="footer-role">Cirurgiã Dentista</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // ======= CONFIGURAÇÃO: TROQUE PELO NÚMERO DO WHATSAPP DA LUARA (com DDI 55 + DDD) =======
+    const WHATSAPP_NUMBER = "5587999999999";
+
+    // ======= Abertura do Envelope =======
+    const overlay = document.getElementById("envelope-overlay");
+    const openBtn = document.getElementById("open-btn");
+
+    function openEnvelope() {
+      overlay.classList.add("opening");
+      setTimeout(() => {
+        overlay.classList.add("opened");
+        revealSections();
+      }, 900);
+    }
+
+    openBtn.addEventListener("click", openEnvelope);
+    openBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") openEnvelope();
+    });
+
+    // ======= Animação de entrada ao rolar =======
+    function revealSections() {
+      const elements = document.querySelectorAll(".fade-in");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    // ======= Contagem Regressiva para 28/01/2027 19:00 =======
+    const targetDate = new Date("2027-01-28T19:00:00-03:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-mins").textContent = "00";
+        document.getElementById("cd-secs").textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ======= Envio RSVP via WhatsApp =======
+    document.getElementById("rsvp-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("guest-name").value.trim();
+      const status = document.getElementById("guest-status").value;
+      const message = document.getElementById("guest-message").value.trim();
+
+      let text = `Olá, Luara! Sou *${name}*.
+`;
+      text += `*Confirmação:* ${status}`;
+      if (message) {
+        text += `
+
+*Mensagem especial:*
+${message}`;
+      }
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
