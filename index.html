@@ -94,7 +94,6 @@
       transition: transform 1.1s cubic-bezier(0.6, 0, 0.2, 1);
     }
 
-    /* sombra de contato sobre a mesa */
     .envelope::before {
       content: "";
       position: absolute;
@@ -109,7 +108,6 @@
 
     .env-camada { position: absolute; inset: 0; }
 
-    /* forro interno bordô */
     .env-forro {
       z-index: 1;
       background:
@@ -118,7 +116,6 @@
       box-shadow: inset 0 0 0 1px rgba(30, 4, 10, 0.4), inset 0 12px 20px rgba(20, 2, 6, 0.45);
     }
 
-    /* cartão dentro do envelope */
     .env-cartao {
       position: absolute;
       z-index: 2;
@@ -129,9 +126,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding-top: 6cqw;
-      gap: 1.4cqw;
+      justify-content: center;
+      gap: 2cqw;
       text-align: center;
       background:
         linear-gradient(rgba(250, 246, 239, 0.62), rgba(250, 246, 239, 0.62)),
@@ -149,12 +145,10 @@
       pointer-events: none;
     }
 
-    .env-cartao .monograma { width: 15cqw; height: 15cqw; }
-
     .env-cartao-nome {
       font-family: var(--serif);
       font-weight: 600;
-      font-size: 7.2cqw;
+      font-size: 7.4cqw;
       line-height: 1.05;
       filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
     }
@@ -174,7 +168,6 @@
       color: var(--tinta-suave);
     }
 
-    /* peças frontais do envelope */
     .env-frente { z-index: 3; pointer-events: none; }
 
     .peca { position: absolute; inset: 0; }
@@ -202,7 +195,6 @@
         var(--papel) 60% 85% / 150% auto;
     }
 
-    /* aba superior (3D) */
     .env-aba {
       z-index: 4;
       position: absolute;
@@ -239,7 +231,6 @@
         linear-gradient(0deg, #7a1f36, #4e1022);
     }
 
-    /* lacre que se rompe */
     .lacre-botao {
       position: absolute;
       z-index: 6;
@@ -298,7 +289,7 @@
     }
 
     /* =========================================================
-       CONVITE
+       CONVITE — folha inteira retangular (sem triângulo e sem LS)
        ========================================================= */
     .convite {
       position: relative;
@@ -316,41 +307,12 @@
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 30px 80px rgba(20, 2, 6, 0.6);
     }
 
-    /* aba aberta no topo do convite (continuação do envelope) */
-    .topo-aba {
-      position: relative;
-      height: calc(min(100vw, 480px) * 0.38);
-      filter: drop-shadow(0 4px 5px rgba(80, 55, 30, 0.3)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.7));
-    }
-
-    .topo-aba > i {
-      position: absolute;
-      inset: 0;
-      display: block;
-      clip-path: polygon(0 0, 100% 0, 52.5% 96%, 50% 100%, 47.5% 96%);
-      background:
-        linear-gradient(180deg, rgba(255, 253, 248, 0.4), rgba(140, 105, 60, 0.08)),
-        var(--papel) 50% 6% / 130% auto;
-    }
-
-    .topo-aba .monograma {
-      position: absolute;
-      left: 50%;
-      top: 56%;
-      width: 19%;
-      max-width: 86px;
-      aspect-ratio: 1;
-      transform: translate(-50%, -50%);
-    }
-
-    .monograma svg { width: 100%; height: 100%; display: block; overflow: visible; }
-
     /* Foto em arco */
     .foto-secao {
       position: relative;
       display: flex;
       justify-content: center;
-      padding: 24px 24px 0;
+      padding: 44px 24px 0;
     }
 
     .arco {
@@ -1033,7 +995,6 @@
         <div class="env-camada env-forro" aria-hidden="true"></div>
 
         <div class="env-cartao" aria-hidden="true">
-          <div class="monograma" data-monograma></div>
           <p class="env-cartao-nome folha-ouro-texto">Luara Santana<br />de Sousa</p>
           <p class="env-cartao-linha">Formatura em Odontologia</p>
           <p class="env-cartao-data">Janeiro de 2027</p>
@@ -1061,10 +1022,6 @@
 
   <!-- ================= CONVITE ================= -->
   <main class="convite">
-    <div class="topo-aba" aria-hidden="true">
-      <i></i>
-      <div class="monograma" data-monograma></div>
-    </div>
 
     <section class="foto-secao surgir" aria-label="Foto da formanda">
       <div class="ramo esq" data-ramo aria-hidden="true"></div>
@@ -1082,6 +1039,7 @@
       <div class="filete" aria-hidden="true"><span></span></div>
     </section>
 
+    <!-- 1. Versículo ("Para que todos vejam...") -->
     <blockquote class="versiculo moldura surgir">
       <span class="canto tl" data-canto aria-hidden="true"></span>
       <span class="canto tr" data-canto aria-hidden="true"></span>
@@ -1091,12 +1049,33 @@
       <p class="versiculo-ref">(Isaías 41:20)</p>
     </blockquote>
 
+    <!-- 2. Agradecimentos -->
+    <section class="secao" aria-labelledby="titulo-agradecimentos">
+      <article class="carta moldura surgir">
+        <span class="canto tl" data-canto aria-hidden="true"></span>
+        <span class="canto tr" data-canto aria-hidden="true"></span>
+        <span class="canto bl" data-canto aria-hidden="true"></span>
+        <span class="canto br" data-canto aria-hidden="true"></span>
+        <h2 class="titulo-secao" id="titulo-agradecimentos">Agradecimentos</h2>
+        <svg class="arabesco" viewBox="0 0 240 24" data-arabesco aria-hidden="true"></svg>
+        <p class="abertura-carta">Uma caminhada feita de sonhos, desafios, renúncias e muitas bênçãos.</p>
+        <p>A Deus, toda a minha gratidão por ter guiado meus passos e me sustentado em todos os momentos.</p>
+        <p>Aos meus pais, pela confiança depositada em mim e pelo amor incondicional.</p>
+        <p>À minha família e a todos que estiveram ao meu lado durante esses anos, por fazerem parte dessa história.</p>
+        <p>Encerro esse ciclo com o coração cheio de gratidão e com a certeza de que Deus esteve presente em cada detalhe. <span class="destaque">Por onde eu andei, Ele já tinha ido antes.</span></p>
+        <p>Aos próximos passos, seguirei confiando que o extraordinário virá, e será lindo!</p>
+        <p class="assinatura folha-ouro-texto">Luara</p>
+      </article>
+    </section>
+
+    <!-- 3. Frase de convite ("Com imensa alegria...") -->
     <section class="convite-frase surgir">
       <svg class="arabesco" viewBox="0 0 240 24" data-arabesco aria-hidden="true"></svg>
       <p>Com imensa alegria, convido você para celebrar comigo a realização de um grande sonho!</p>
       <svg class="arabesco" viewBox="0 0 240 24" data-arabesco aria-hidden="true"></svg>
     </section>
 
+    <!-- 4. Contagem regressiva -->
     <section class="contagem cartao surgir" aria-labelledby="titulo-contagem">
       <h2 class="titulo-secao" id="titulo-contagem">Contagem Regressiva</h2>
       <div class="relogio" role="timer" aria-live="off">
@@ -1126,6 +1105,7 @@
       </div>
     </section>
 
+    <!-- 5. Programação -->
     <section class="secao" aria-labelledby="titulo-programacao">
       <div class="cabecalho-ornado surgir">
         <svg viewBox="0 0 50 16" data-voluta aria-hidden="true"></svg>
@@ -1155,24 +1135,7 @@
       </article>
     </section>
 
-    <section class="secao" aria-labelledby="titulo-agradecimentos">
-      <article class="carta moldura surgir">
-        <span class="canto tl" data-canto aria-hidden="true"></span>
-        <span class="canto tr" data-canto aria-hidden="true"></span>
-        <span class="canto bl" data-canto aria-hidden="true"></span>
-        <span class="canto br" data-canto aria-hidden="true"></span>
-        <h2 class="titulo-secao" id="titulo-agradecimentos">Agradecimentos</h2>
-        <svg class="arabesco" viewBox="0 0 240 24" data-arabesco aria-hidden="true"></svg>
-        <p class="abertura-carta">Uma caminhada feita de sonhos, desafios, renúncias e muitas bênçãos.</p>
-        <p>A Deus, toda a minha gratidão por ter guiado meus passos e me sustentado em todos os momentos.</p>
-        <p>Aos meus pais, pela confiança depositada em mim e pelo amor incondicional.</p>
-        <p>À minha família e a todos que estiveram ao meu lado durante esses anos, por fazerem parte dessa história.</p>
-        <p>Encerro esse ciclo com o coração cheio de gratidão e com a certeza de que Deus esteve presente em cada detalhe. <span class="destaque">Por onde eu andei, Ele já tinha ido antes.</span></p>
-        <p>Aos próximos passos, seguirei confiando que o extraordinário virá, e será lindo!</p>
-        <p class="assinatura folha-ouro-texto">Luara</p>
-      </article>
-    </section>
-
+    <!-- 6. Confirmação de Presença -->
     <section class="secao" id="confirmar" aria-labelledby="titulo-confirmacao">
       <div class="cabecalho-ornado surgir">
         <svg viewBox="0 0 50 16" data-voluta aria-hidden="true"></svg>
@@ -1313,14 +1276,6 @@
     }
 
     document.querySelectorAll("[data-lacre]").forEach((el) => { el.innerHTML = svgLacre(); });
-
-    // Monograma em folha de ouro gravado no papel
-    document.querySelectorAll("[data-monograma]").forEach((el) => {
-      el.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g filter="url(#ouro-papel)">
-        <circle cx="100" cy="100" r="60" fill="none" stroke="url(#ouro)" stroke-width="2"/>
-        <circle cx="100" cy="100" r="66" fill="none" stroke="url(#ouro)" stroke-width="0.8"/>
-        ${monogramaLS("url(#ouro)")}</g></svg>`;
-    });
 
     // ---------- Ramos florais em folha de ouro ----------
     function svgRamo() {
